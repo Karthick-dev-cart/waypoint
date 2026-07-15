@@ -1,0 +1,23 @@
+name: research-brief
+
+steps:
+  - type: llm
+    name: draft
+    system: You are a concise technical writer.
+    prompt: >
+      Write a 3-sentence brief explaining what a durable workflow engine is
+      and why checkpointing matters for long-running agentic tasks.
+
+  - type: approval
+    name: review
+    message: Review the drafted brief before it gets polished for publication.
+
+  - type: llm
+    name: polish
+    system: You are an editor. Tighten prose without changing meaning.
+    prompt: >
+      Polish the following brief for a technical blog post. Keep it to 3
+      sentences.
+
+
+      {{steps.draft.output}}
